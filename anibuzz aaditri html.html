@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<title>Harry Potter Lovers</title>
+  <style>
+      body {
+        background: linear-gradient(135deg, #1a0033, #330066, #660099, #9900cc);
+        color: #f5f5f5;
+        font-family: Algerian, serif;
+        text-align: center;
+        padding: 20px;
+        margin: 0;
+      }
+
+      nav {
+        background-color: rgba(0,0,0,0.4);
+        padding: 10px;
+        position: sticky;
+        top: 0;
+      }
+      nav a {
+        color: #ffd700;
+        margin: 0 15px;
+        text-decoration: none;
+        font-size: 20px;
+      }
+      nav a:hover {
+        text-shadow: 0 0 10px #fff;
+      }
+
+      h1 {
+        font-size: 48px;
+        text-shadow: 3px 3px 6px black;
+      }
+
+      p {
+        font-size: 20px;
+      }
+
+      h2 {
+        font-size: 32px;
+        margin-top: 40px;
+        text-decoration: underline;
+      }
+
+      /* Spell Area */
+      .spell-area {
+        margin-top: 20px;
+      }
+      .spell-area button {
+        background-color: #330066;
+        color: #ffd700;
+        border: none;
+        padding: 12px 25px;
+        font-size: 22px;
+        cursor: pointer;
+        border-radius: 10px;
+        transition: background-color 0.3s, transform 0.3s;
+      }
+      .spell-area button:hover {
+        background-color: #660099;
+        transform: scale(1.1);
+        box-shadow: 0 0 15px #ffd700;
+      }
+      #spellResult {
+        margin-top: 15px;
+        font-size: 24px;
+        font-style: italic;
+        color: #ffd700;
+        text-shadow: 0 0 10px #fff;
+        animation: glow 1.5s ease-in-out;
+      }
+      @keyframes glow {
+        0% { opacity: 0; text-shadow: 0 0 5px #fff; }
+        50% { opacity: 1; text-shadow: 0 0 20px #e1ff00; }
+        100% { opacity: 1; text-shadow: 0 0 5px #fff; }
+      }
+
+      img.magic {
+        border-radius: 12px;
+        box-shadow: 0 0 15px #ffd700;
+        margin-top: 20px;
+      }
+
+      footer {
+        margin-top: 50px;
+        padding: 20px;
+        background-color: rgba(0,0,0,0.4);
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+  <a href="#home">Home</a>
+  <a href="#spellbook">Spellbook</a>
+  <a href="#intentions">Why I Made This Website</a>
+  <a href="#duel-tournament">Duel Tournament</a>
+</nav>
+
+    <h1 id="home">Hello potterheads!!</h1>
+    <p>Welcome to the Harry Potter fan page! ✨</p>
+    <p>
+The Harry Potter series, written by J.K. Rowling, follows the journey of a young wizard, Harry Potter, across seven years at Hogwarts School of Witchcraft and Wizardry. 
+From discovering his magical heritage in <i>The Philosopher’s Stone</i> to facing the Chamber of Secrets, uncovering the truth about Sirius Black, and competing in the Triwizard Tournament, Harry grows alongside his friends Ron Weasley and Hermione Granger. 
+The later books reveal the rise of Lord Voldemort, the dark wizard who killed Harry’s parents and seeks immortality and domination over the wizarding world. 
+Harry and his allies form Dumbledore’s Army, battle Death Eaters, and uncover crucial secrets about Horcruxes. 
+The saga culminates in <i>The Deathly Hallows</i> with the Battle of Hogwarts, where Harry embraces his destiny, sacrifices himself, and ultimately defeats Voldemort, bringing peace to the wizarding world.
+    </p>
+
+    <h2 id="intentions">Why I Made This Website?!</h2>
+<p>
+I created this hub because I wanted to make something fun for Potterheads, 
+as I am a Potterhead myself. My intention was to build a space where fans 
+can relive the magic, explore spells, characters, timelines, and famous 
+what‑ifs, while enjoying interactive features like duels and quizzes. 
+It’s a celebration of the wizarding world and the joy it brings to all of us.
+</p>
+
+<h2 id="duel-tournament">Duel Tournament</h2>
+
+<div class="tournament-area">
+  <p>Welcome to the Hogwarts Dueling Tournament! Survive 10 rounds to become the champion.</p>
+  
+  <!-- Round Display -->
+  <p><b>Current Round:</b> <span id="roundNumber">1</span></p>
+  
+  <!-- Duel Button -->
+  <button id="duelButton" onclick="startTournamentRound()">⚔️ Begin Round ⚔️</button>
+  
+  <!-- Results -->
+  <div class="tournament-results">
+    <p><b>Your Spell:</b> <span id="playerSpell">---</span></p>
+    <p><b>Opponent’s Spell:</b> <span id="opponentSpell">---</span></p>
+    <p><b>Outcome:</b> <span id="roundOutcome">---</span></p>
+  </div>
+  
+  <!-- Progress -->
+  <p><b>Wins:</b> <span id="wins">0</span> | <b>Losses:</b> <span id="losses">0</span></p>
+  <p><b>Total Points:</b> <span id="points">0</span></p>
+  
+  <!-- Champion Message -->
+  <p id="championMessage"></p>
+  
+  <!-- Restart Button -->
+  <button id="restartButton" onclick="restartTournament()" style="display:none;">🔄 Restart Tournament</button>
+</div>
+
+<script>
+  let round = 1;
+  let wins = 0;
+  let losses = 0;
+  let points = 0;
+
+  const spells = [
+    "Accio","Alohomora","Avada Kedavra","Crucio","Imperio","Expelliarmus",
+    "Expecto Patronum","Wingardium Leviosa","Lumos","Nox","Obliviate",
+    "Petrificus Totalus","Protego","Riddikulus","Sectumsempra","Stupefy",
+    "Obscuro","Incendio","Aparecium","Silencio","Finite Incantatem",
+    "Reducto","Reparo","Diffindo","Engorgio","Shrinking Charm","Obscurus"
+  ];
+
+  function startTournamentRound() {
+    if (round > 10) return; // stop after 10 rounds
+
+    const playerSpell = spells[Math.floor(Math.random() * spells.length)];
+    const opponentSpell = spells[Math.floor(Math.random() * spells.length)];
+
+    document.getElementById("playerSpell").innerText = playerSpell;
+    document.getElementById("opponentSpell").innerText = opponentSpell;
+
+    let outcome = "";
+    let win = false;
+
+    // Simple win/lose logic
+    if (playerSpell === opponentSpell) {
+      outcome = "Both cast " + playerSpell + " — it’s a magical clash!";
+    } else if (playerSpell.includes("Avada Kedavra")) {
+      outcome = "You win instantly with the Killing Curse!";
+      win = true;
+    } else if (opponentSpell.includes("Avada Kedavra")) {
+      outcome = "Your opponent wins instantly with the Killing Curse!";
+      win = false;
+    } else {
+      win = Math.random() > 0.5;
+      outcome = win ? "Your spell overpowered your opponent!" : "Your opponent’s spell defeated you!";
+    }
+
+    // Update stats
+    if (win) {
+      wins++;
+      points += 50;
+    } else {
+      losses++;
+    }
+
+    document.getElementById("roundOutcome").innerText = outcome;
+    document.getElementById("roundNumber").innerText = round;
+    document.getElementById("wins").innerText = wins;
+    document.getElementById("losses").innerText = losses;
+    document.getElementById("points").innerText = points;
+
+    // End tournament after 10 rounds
+    if (round === 10) {
+      document.getElementById("championMessage").innerText =
+        points >= 300 ? "🏆 You are the Hogwarts Champion!" : "Tournament over — better luck next time!";
+      document.getElementById("duelButton").disabled = true;
+      document.getElementById("restartButton").style.display = "inline-block"; // show restart button
+    }
+
+    round++;
+  }
+
+  function restartTournament() {
+    round = 1;
+    wins = 0;
+    losses = 0;
+    points = 0;
+
+    document.getElementById("roundNumber").innerText = round;
+    document.getElementById("wins").innerText = wins;
+    document.getElementById("losses").innerText = losses;
+    document.getElementById("points").innerText = points;
+    document.getElementById("playerSpell").innerText = "---";
+    document.getElementById("opponentSpell").innerText = "---";
+    document.getElementById("roundOutcome").innerText = "---";
+    document.getElementById("championMessage").innerText = "";
+
+    document.getElementById("duelButton").disabled = false;
+    document.getElementById("restartButton").style.display = "none";
+  }
+</script>
+
+<style>
+.tournament-area {
+  margin-top: 30px;
+  padding: 20px;
+  background-color: rgba(0,0,0,0.4);
+  border-radius: 12px;
+  text-align: center;
+}
+
+/* Stylish enchanted button */
+.tournament-area button {
+  background: linear-gradient(135deg, #5a00b0, #9c27b0);
+  color: #ffd700;
+  border: 2px solid #ffd700;
+  padding: 14px 30px;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  text-shadow: 0 0 8px #fff;
+  margin: 10px;
+}
+
+.tournament-area button:hover:enabled {
+  background: linear-gradient(135deg, #9c27b0, #e040fb);
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #ffd700, 0 0 40px #ff00ff;
+}
+
+.tournament-area button:disabled {
+  background: #444;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.tournament-results {
+  margin-top: 20px;
+  font-size: 20px;
+  color: #ffd700;
+}
+</style>
+
+   <h2 id="spellbook">Spellbook</h2>
+<div class="spellbook-row">
+  <span><b>Accio</b> – Summoning Charm</span>
+  <span><b>Alohomora</b> – Unlocks doors</span>
+  <span><b>Avada Kedavra</b> – Killing Curse</span>
+  <span><b>Crucio</b> – Inflicts pain</span>
+  <span><b>Imperio</b> – Controls actions</span>
+  <span><b>Expelliarmus</b> – Disarming Charm</span>
+  <span><b>Expecto Patronum</b> – Protective Patronus</span>
+  <span><b>Wingardium Leviosa</b> – Levitation Charm</span>
+  <span><b>Lumos</b> – Wand light</span>
+  <span><b>Nox</b> – Extinguishes light</span>
+  <span><b>Obliviate</b> – Erases memories</span>
+  <span><b>Petrificus Totalus</b> – Full Body-Bind</span>
+  <span><b>Protego</b> – Shield Charm</span>
+  <span><b>Riddikulus</b> – Defeats a Boggart</span>
+  <span><b>Sectumsempra</b> – Slashing curse</span>
+  <span><b>Stupefy</b> – Stuns opponent</span>
+  <span><b>Obscuro</b> – Blindfold conjure</span>
+  <span><b>Incendio</b> – Produces fire</span>
+  <span><b>Aparecium</b> – Reveals writing</span>
+  <span><b>Silencio</b> – Silences target</span>
+  <span><b>Finite Incantatem</b> – Cancels spells</span>
+  <span><b>Reducto</b> – Blasting Curse</span>
+  <span><b>Reparo</b> – Repairs objects</span>
+  <span><b>Diffindo</b> – Splitting Charm</span>
+  <span><b>Engorgio</b> – Enlarges objects</span>
+  <span><b>Shrinking Charm</b> – Reduces size</span>
+  <span><b>Obscurus</b> – Dark manifestation</span>
+</div>
+
+<style>
+.spellbook-row {
+  display: flex;
+  flex-wrap: wrap;       /* allows wrapping on smaller screens */
+  gap: 12px;             /* spacing between spells */
+  margin: 20px auto;
+  max-width: 1000px;
+  justify-content: center;
+}
+
+.spellbook-row span {
+  background: rgba(51,0,102,0.6);
+  color: #ffd700;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.spellbook-row span:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 12px #ffd700, 0 0 20px #ff00ff;
+}
+
